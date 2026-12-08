@@ -4,133 +4,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free online SEO and productivity tools. Use our free word counter, SEO title checker and keyword density checker.">
-<meta name="theme-color" content="#101827">
+<meta name="description" content="FreeToolBox offers free online word counter, SEO title checker and keyword density tools. No signup or paid API required.">
 <title>FreeToolBox - Free Online Tools</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172033}
-header{background:#101827;color:white;padding:24px 16px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{color:#cbd5e1}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
-button{cursor:pointer;border:0;border-radius:9px;padding:12px 16px;background:#2563eb;color:white;font-weight:bold}
-button:hover{opacity:.9}
-nav button{background:white;color:#172033;border:1px solid #ddd}
-nav button.active{background:#2563eb;color:white}
-main{max-width:850px;margin:20px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 15px #0000000c}
-h2{margin-top:0}
-textarea,input{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:9px;font-size:16px;margin:8px 0 14px}
-textarea{min-height:150px;resize:vertical}
-.result{background:#eff6ff;padding:15px;border-radius:9px;margin-top:12px;line-height:1.8}
-.hidden{display:none}
-footer{text-align:center;padding:25px;background:#101827;color:white}
-footer a{color:#bfdbfe;margin:8px}
-small{color:#64748b}
+body{margin:0;font-family:Arial,sans-serif;color:#182238;background:#f7f9fd}
+header{background:#fff;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px #0000000a}
+.logo{font-size:25px;font-weight:800;color:#2563eb}
+nav a{color:#26334a;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{text-align:center;padding:65px 18px 45px;background:linear-gradient(135deg,#eaf2ff,#f7f9ff)}
+.hero h1{font-size:40px;margin:0 0 15px}
+.hero p{color:#64748b;font-size:17px;line-height:1.6}
+.search{max-width:510px;margin:25px auto}
+.search input{width:100%;padding:16px;border:1px solid #dbe2ee;border-radius:12px;font-size:16px}
+main{max-width:1100px;margin:40px auto;padding:0 18px}
+.section-title{text-align:center;margin-bottom:28px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;padding:25px;border:1px solid #e8edf5;border-radius:15px;box-shadow:0 5px 20px #17255408}
+.card h3{margin:10px 0}
+.card p{color:#64748b;line-height:1.6}
+.icon{font-size:30px}
+button{background:#2563eb;color:white;padding:12px 18px;border:0;border-radius:9px;cursor:pointer;font-weight:bold}
+button:hover{background:#1d4ed8}
+input,textarea{width:100%;padding:13px;border:1px solid #d6deea;border-radius:9px;font-size:16px;margin:8px 0 14px}
+textarea{min-height:135px}
+.tool-area{margin-top:35px}
+.tool{display:none}
+.tool.active{display:block}
+.result{background:#eff6ff;padding:15px;border-radius:10px;line-height:1.8;margin-top:12px}
+footer{background:#101827;color:#fff;text-align:center;padding:35px 15px;margin-top:60px}
+footer a{color:#bfdbfe;margin:10px;text-decoration:none}
+@media(max-width:600px){header{padding:16px;flex-wrap:wrap;gap:12px}nav a{margin:0 8px 0 0}.hero h1{font-size:31px}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>FreeToolBox</h1>
-<p>Free Online Tools for Everyone</p>
+<div class="logo">FreeToolBox</div>
+<nav>
+<a href="#tools">Tools</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
-<nav>
-<button class="active" onclick="showTool('word',this)">Word Counter</button>
-<button onclick="showTool('seo',this)">SEO Title Checker</button>
-<button onclick="showTool('keyword',this)">Keyword Density</button>
-</nav>
-
-<main>
-
-<section id="word" class="card">
-<h2>Free Word Counter</h2>
-<p>Count words, characters and sentences instantly.</p>
-<textarea id="words" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
-<div class="result" id="wordResult">
-Words: 0<br>Characters: 0<br>Sentences: 0
+<section class="hero">
+<h1>Free Online Tools for Everyone</h1>
+<p>Simple, fast and useful tools to make your daily work easier.</p>
+<div class="search">
+<input id="search" placeholder="Search for a tool..." oninput="filterTools()">
 </div>
 </section>
 
-<section id="seo" class="card hidden">
+<main>
+<section id="tools">
+<div class="section-title">
+<h2>Explore Our Free Tools</h2>
+<p>Choose a tool and start using it instantly.</p>
+</div>
+
+<div class="tools" id="toolCards">
+<div class="card" data-name="word counter">
+<div class="icon">📝</div>
+<h3>Word Counter</h3>
+<p>Count words, characters and sentences in your text.</p>
+<button onclick="openTool('word')">Use Tool</button>
+</div>
+
+<div class="card" data-name="seo title checker">
+<div class="icon">🔎</div>
+<h3>SEO Title Checker</h3>
+<p>Check the length of your SEO page titles.</p>
+<button onclick="openTool('seo')">Use Tool</button>
+</div>
+
+<div class="card" data-name="keyword density checker">
+<div class="icon">📊</div>
+<h3>Keyword Density Checker</h3>
+<p>Calculate how often a keyword appears in your text.</p>
+<button onclick="openTool('keyword')">Use Tool</button>
+</div>
+</div>
+</section>
+
+<section class="tool-area">
+<div class="card tool" id="word">
+<h2>Word Counter</h2>
+<p>Enter your text below.</p>
+<textarea id="words" oninput="countWords()" placeholder="Type or paste your text..."></textarea>
+<div class="result" id="wordResult">Words: 0 | Characters: 0 | Sentences: 0</div>
+<button onclick="closeTools()">Back to Tools</button>
+</div>
+
+<div class="card tool" id="seo">
 <h2>SEO Title Checker</h2>
-<p>Check your SEO title length.</p>
-<input id="titleInput" maxlength="200" placeholder="Enter your SEO title">
+<p>Enter your page title.</p>
+<input id="titleInput" placeholder="Enter SEO title">
 <button onclick="checkTitle()">Check Title</button>
 <div class="result" id="titleResult">Your result will appear here.</div>
-</section>
+<button onclick="closeTools()">Back to Tools</button>
+</div>
 
-<section id="keyword" class="card hidden">
+<div class="card tool" id="keyword">
 <h2>Keyword Density Checker</h2>
-<p>Find how often a keyword appears in your text.</p>
-<textarea id="keywordText" placeholder="Paste your article here..."></textarea>
-<input id="keywordInput" placeholder="Enter your keyword">
+<p>Enter your text and keyword.</p>
+<textarea id="keywordText" placeholder="Paste your article..."></textarea>
+<input id="keywordInput" placeholder="Enter keyword">
 <button onclick="checkKeyword()">Check Keyword</button>
 <div class="result" id="keywordResult">Your result will appear here.</div>
+<button onclick="closeTools()">Back to Tools</button>
+</div>
 </section>
 
-<section class="card">
+<section id="about" class="card" style="margin-top:40px">
 <h2>About FreeToolBox</h2>
-<p>FreeToolBox provides simple and useful online tools for SEO, writing and productivity. Our tools work directly in your browser without requiring paid APIs.</p>
+<p>FreeToolBox provides easy-to-use online tools for writing, SEO and productivity. Our tools work directly in your browser and do not require paid APIs or account registration.</p>
 </section>
 
-<section class="card">
+<section id="contact" class="card" style="margin-top:20px">
 <h2>Contact Us</h2>
-<p>For questions or feedback, contact us through our website owner.</p>
+<p>Have a question or suggestion? We welcome your feedback.</p>
+<p>Contact: <a href="mailto:your-email@example.com">Email Us</a></p>
 </section>
-
 </main>
 
 <footer>
+<h2>FreeToolBox</h2>
+<p>Free tools. Simple solutions.</p>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
 <p>© 2026 FreeToolBox. All rights reserved.</p>
-<p>
-<a href="privacy.html">Privacy Policy</a>
-<a href="about.html">About Us</a>
-<a href="contact.html">Contact</a>
-</p>
 </footer>
 
 <script>
-function showTool(id,btn){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+function openTool(id){
+closeTools();
+document.getElementById(id).classList.add('active');
+document.querySelector('.tool-area').scrollIntoView({behavior:'smooth'});
+}
+function closeTools(){
+document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
+document.getElementById('tools').scrollIntoView({behavior:'smooth'});
+}
+function filterTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('#toolCards .card').forEach(c=>{
+c.style.display=c.dataset.name.includes(q)?'block':'none';
+});
 }
 function countWords(){
-let t=document.getElementById('words').value.trim();
-let words=t?t.split(/\s+/).length:0;
-let chars=document.getElementById('words').value.length;
-let sentences=t?(t.match(/[.!?]+/g)||[]).length:0;
+let t=document.getElementById('words').value;
+let clean=t.trim();
+let words=clean?clean.split(/\s+/).length:0;
+let sentences=clean?(clean.match(/[.!?]+/g)||[]).length:0;
 document.getElementById('wordResult').innerHTML=
-'Words: '+words+'<br>Characters: '+chars+'<br>Sentences: '+sentences;
+'Words: '+words+'<br>Characters: '+t.length+'<br>Sentences: '+sentences;
 }
 function checkTitle(){
 let t=document.getElementById('titleInput').value.trim();
 let n=t.length;
-let msg=n===0?'Please enter a title.':
-n<30?'Your title may be too short.':
-n<=60?'Good title length!':
-'Your title may be too long. Consider shortening it.';
-document.getElementById('titleResult').innerHTML=
-'Characters: '+n+'<br>'+msg;
+let msg=!n?'Please enter a title.':n<30?'Your title is quite short.':n<=60?'Good title length.':'Your title may be too long.';
+document.getElementById('titleResult').textContent='Characters: '+n+'. '+msg;
 }
 function checkKeyword(){
 let t=document.getElementById('keywordText').value.toLowerCase();
 let k=document.getElementById('keywordInput').value.trim().toLowerCase();
-if(!t||!k){
-document.getElementById('keywordResult').textContent='Enter both text and keyword.';
+if(!t.trim()||!k){
+document.getElementById('keywordResult').textContent='Please enter both text and keyword.';
 return;
 }
-let count=t.split(k).length-1;
+let escaped=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+let count=(t.match(new RegExp(escaped,'g'))||[]).length;
 let total=t.trim().split(/\s+/).length;
 let density=(count*k.split(/\s+/).length/total*100).toFixed(2);
-document.getElementById('keywordResult').innerHTML=
-'Keyword occurrences: '+count+
-'<br>Total words: '+total+
-'<br>Keyword density: '+density+'%';
+document.getElementById('keywordResult').textContent=
+'Occurrences: '+count+' | Total words: '+total+' | Density: '+density+'%';
 }
 </script>
 </body>

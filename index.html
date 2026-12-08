@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free online SEO and productivity tools. Use our free word counter, SEO title checker and keyword density checker.">
+<meta name="theme-color" content="#101827">
+<title>FreeToolBox - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172033}
+header{background:#101827;color:white;padding:24px 16px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{color:#cbd5e1}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 16px;background:#2563eb;color:white;font-weight:bold}
+button:hover{opacity:.9}
+nav button{background:white;color:#172033;border:1px solid #ddd}
+nav button.active{background:#2563eb;color:white}
+main{max-width:850px;margin:20px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 15px #0000000c}
+h2{margin-top:0}
+textarea,input{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:9px;font-size:16px;margin:8px 0 14px}
+textarea{min-height:150px;resize:vertical}
+.result{background:#eff6ff;padding:15px;border-radius:9px;margin-top:12px;line-height:1.8}
+.hidden{display:none}
+footer{text-align:center;padding:25px;background:#101827;color:white}
+footer a{color:#bfdbfe;margin:8px}
+small{color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FreeToolBox</h1>
+<p>Free Online Tools for Everyone</p>
+</header>
+
+<nav>
+<button class="active" onclick="showTool('word',this)">Word Counter</button>
+<button onclick="showTool('seo',this)">SEO Title Checker</button>
+<button onclick="showTool('keyword',this)">Keyword Density</button>
+</nav>
+
+<main>
+
+<section id="word" class="card">
+<h2>Free Word Counter</h2>
+<p>Count words, characters and sentences instantly.</p>
+<textarea id="words" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
+<div class="result" id="wordResult">
+Words: 0<br>Characters: 0<br>Sentences: 0
+</div>
+</section>
+
+<section id="seo" class="card hidden">
+<h2>SEO Title Checker</h2>
+<p>Check your SEO title length.</p>
+<input id="titleInput" maxlength="200" placeholder="Enter your SEO title">
+<button onclick="checkTitle()">Check Title</button>
+<div class="result" id="titleResult">Your result will appear here.</div>
+</section>
+
+<section id="keyword" class="card hidden">
+<h2>Keyword Density Checker</h2>
+<p>Find how often a keyword appears in your text.</p>
+<textarea id="keywordText" placeholder="Paste your article here..."></textarea>
+<input id="keywordInput" placeholder="Enter your keyword">
+<button onclick="checkKeyword()">Check Keyword</button>
+<div class="result" id="keywordResult">Your result will appear here.</div>
+</section>
+
+<section class="card">
+<h2>About FreeToolBox</h2>
+<p>FreeToolBox provides simple and useful online tools for SEO, writing and productivity. Our tools work directly in your browser without requiring paid APIs.</p>
+</section>
+
+<section class="card">
+<h2>Contact Us</h2>
+<p>For questions or feedback, contact us through our website owner.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 FreeToolBox. All rights reserved.</p>
+<p>
+<a href="privacy.html">Privacy Policy</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact</a>
+</p>
+</footer>
+
+<script>
+function showTool(id,btn){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function countWords(){
+let t=document.getElementById('words').value.trim();
+let words=t?t.split(/\s+/).length:0;
+let chars=document.getElementById('words').value.length;
+let sentences=t?(t.match(/[.!?]+/g)||[]).length:0;
+document.getElementById('wordResult').innerHTML=
+'Words: '+words+'<br>Characters: '+chars+'<br>Sentences: '+sentences;
+}
+function checkTitle(){
+let t=document.getElementById('titleInput').value.trim();
+let n=t.length;
+let msg=n===0?'Please enter a title.':
+n<30?'Your title may be too short.':
+n<=60?'Good title length!':
+'Your title may be too long. Consider shortening it.';
+document.getElementById('titleResult').innerHTML=
+'Characters: '+n+'<br>'+msg;
+}
+function checkKeyword(){
+let t=document.getElementById('keywordText').value.toLowerCase();
+let k=document.getElementById('keywordInput').value.trim().toLowerCase();
+if(!t||!k){
+document.getElementById('keywordResult').textContent='Enter both text and keyword.';
+return;
+}
+let count=t.split(k).length-1;
+let total=t.trim().split(/\s+/).length;
+let density=(count*k.split(/\s+/).length/total*100).toFixed(2);
+document.getElementById('keywordResult').innerHTML=
+'Keyword occurrences: '+count+
+'<br>Total words: '+total+
+'<br>Keyword density: '+density+'%';
+}
+</script>
+</body>
+</html>

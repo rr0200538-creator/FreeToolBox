@@ -146,12 +146,16 @@ function closeTools(){
 document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
 document.getElementById('tools').scrollIntoView({behavior:'smooth'});
 }
+
 function filterTools(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('#toolCards .card').forEach(c=>{
-c.style.display=c.dataset.name.includes(q)?'block':'none';
-});
+  let q = document.getElementById('search').value.toLowerCase().trim();
+
+  document.querySelectorAll('#toolCards .card, #extraTools .card').forEach(card => {
+    let name = card.innerText.toLowerCase();
+    card.style.display = name.includes(q) ? 'block' : 'none';
+  });
 }
+
 function countWords(){
 let t=document.getElementById('words').value;
 let clean=t.trim();

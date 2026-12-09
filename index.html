@@ -181,5 +181,139 @@ document.getElementById('keywordResult').textContent=
 'Occurrences: '+count+' | Total words: '+total+' | Density: '+density+'%';
 }
 </script>
+<section class="tool-area" id="extraTools">
+  <div class="section-title">
+    <h2>More Free Tools</h2>
+    <p>Explore more useful tools from FreeToolBox.</p>
+  </div>
+
+  <div class="tools">
+    <div class="card">
+      <h3>🔤 Case Converter</h3>
+      <textarea id="caseText" placeholder="Enter your text"></textarea>
+      <button onclick="caseConvert('upper')">UPPERCASE</button>
+      <button onclick="caseConvert('lower')">lowercase</button>
+      <button onclick="caseConvert('title')">Title Case</button>
+      <div class="result" id="caseResult">Result appears here.</div>
+    </div>
+
+    <div class="card">
+      <h3>🔢 Number to Words</h3>
+      <input id="numberInput" type="number" placeholder="Enter a number (0–999999)">
+      <button onclick="numberWords()">Convert</button>
+      <div class="result" id="numberResult">Result appears here.</div>
+    </div>
+
+    <div class="card">
+      <h3>📋 Remove Extra Spaces</h3>
+      <textarea id="spaceText" placeholder="Paste your text"></textarea>
+      <button onclick="removeSpaces()">Remove Spaces</button>
+      <div class="result" id="spaceResult">Result appears here.</div>
+    </div>
+
+    <div class="card">
+      <h3>🔗 URL Encoder / Decoder</h3>
+      <textarea id="urlText" placeholder="Enter URL or encoded text"></textarea>
+      <button onclick="urlConvert('encode')">Encode</button>
+      <button onclick="urlConvert('decode')">Decode</button>
+      <div class="result" id="urlResult">Result appears here.</div>
+    </div>
+
+    <div class="card">
+      <h3>🔐 Password Generator</h3>
+      <input id="passLength" type="number" min="8" max="64" value="16" placeholder="Password length">
+      <button onclick="generatePass()">Generate Password</button>
+      <div class="result" id="passResult">Your password appears here.</div>
+    </div>
+
+    <div class="card">
+      <h3>🔄 Text Reverser</h3>
+      <textarea id="reverseText" placeholder="Enter text"></textarea>
+      <button onclick="reverseText()">Reverse Text</button>
+      <div class="result" id="reverseResult">Result appears here.</div>
+    </div>
+
+    <div class="card">
+      <h3>📖 Reading Time Calculator</h3>
+      <textarea id="readingText" placeholder="Paste your article"></textarea>
+      <button onclick="readingTime()">Calculate Time</button>
+      <div class="result" id="readingResult">Reading time appears here.</div>
+    </div>
+  </div>
+</section>
+
+<script>
+function caseConvert(type) {
+  let t = document.getElementById('caseText').value;
+  if (type === 'upper') t = t.toUpperCase();
+  if (type === 'lower') t = t.toLowerCase();
+  if (type === 'title') {
+    t = t.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  }
+  document.getElementById('caseResult').textContent = t;
+}
+
+function numberWords() {
+  const n = Number(document.getElementById('numberInput').value);
+  const out = document.getElementById('numberResult');
+  if (!Number.isInteger(n) || n < 0 || n > 999999) {
+    out.textContent = 'Enter a whole number from 0 to 999999.';
+    return;
+  }
+  const ones = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  const tens = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  function small(x) {
+    if (x < 20) return ones[x];
+    if (x < 100) return tens[Math.floor(x/10)] + (x%10 ? '-' + ones[x%10] : '');
+    return ones[Math.floor(x/100)] + ' hundred' + (x%100 ? ' ' + small(x%100) : '');
+  }
+  let result = n >= 1000
+    ? small(Math.floor(n/1000)) + ' thousand' + (n%1000 ? ' ' + small(n%1000) : '')
+    : small(n);
+  out.textContent = result;
+}
+
+function removeSpaces() {
+  const t = document.getElementById('spaceText').value;
+  document.getElementById('spaceResult').textContent = t.trim().replace(/\s+/g, ' ');
+}
+
+function urlConvert(type) {
+  const t = document.getElementById('urlText').value;
+  const out = document.getElementById('urlResult');
+  try {
+    out.textContent = type === 'encode' ? encodeURIComponent(t) : decodeURIComponent(t);
+  } catch {
+    out.textContent = 'Invalid encoded text.';
+  }
+}
+
+function generatePass() {
+  const len = Number(document.getElementById('passLength').value);
+  const out = document.getElementById('passResult');
+  if (!Number.isInteger(len) || len < 8 || len > 64) {
+    out.textContent = 'Choose a length between 8 and 64.';
+    return;
+  }
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+  const random = new Uint32Array(len);
+  crypto.getRandomValues(random);
+  out.textContent = Array.from(random, x => chars[x % chars.length]).join('');
+}
+
+function reverseText() {
+  const t = document.getElementById('reverseText').value;
+  document.getElementById('reverseResult').textContent = Array.from(t).reverse().join('');
+}
+
+function readingTime() {
+  const t = document.getElementById('readingText').value.trim();
+  const words = t ? t.split(/\s+/).length : 0;
+  const minutes = Math.ceil(words / 200);
+  document.getElementById('readingResult').textContent =
+    words + ' words · About ' + minutes + ' minute(s) to read.';
+}
+</script>
+
 </body>
 </html>

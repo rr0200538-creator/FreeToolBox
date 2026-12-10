@@ -228,9 +228,10 @@ document.getElementById('keywordResult').textContent=
       <input id="passLength" type="number" min="8" max="64" value="16" placeholder="Password length">
       <button onclick="generatePass()">Generate Password</button>
       <div class="result" id="passResult">Your password appears here.</div>
-    </div>
+<button onclick="copyPass()">Copy Password</button>
+</div>
 
-    <div class="card">
+<div class="card">
       <h3>🔄 Text Reverser</h3>
       <textarea id="reverseText" placeholder="Enter text"></textarea>
       <button onclick="reverseText()">Reverse Text</button>
@@ -316,6 +317,18 @@ function readingTime() {
   const minutes = Math.ceil(words / 200);
   document.getElementById('readingResult').textContent =
     words + ' words · About ' + minutes + ' minute(s) to read.';
+}
+  function copyPass() {
+  const pass = document.getElementById('passResult').textContent;
+
+  if (!pass || pass === 'Your password appears here.' || pass.startsWith('Choose')) {
+    alert('First generate a password.');
+    return;
+  }
+
+  navigator.clipboard.writeText(pass)
+    .then(() => alert('Password copied!'))
+    .catch(() => alert('Copy failed. Please try again.'));
 }
 </script>
 

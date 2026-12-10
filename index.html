@@ -7,34 +7,243 @@
 <meta name="description" content="FreeToolBox offers free online word counter, SEO title checker and keyword density tools. No signup or paid API required.">
 <title>FreeToolBox - Free Online Tools</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#182238;background:#f7f9fd}
-header{background:#fff;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px #0000000a}
-.logo{font-size:25px;font-weight:800;color:#2563eb}
-nav a{color:#26334a;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:65px 18px 45px;background:linear-gradient(135deg,#eaf2ff,#f7f9ff)}
-.hero h1{font-size:40px;margin:0 0 15px}
-.hero p{color:#64748b;font-size:17px;line-height:1.6}
-.search{max-width:510px;margin:25px auto}
-.search input{width:100%;padding:16px;border:1px solid #dbe2ee;border-radius:12px;font-size:16px}
-main{max-width:1100px;margin:40px auto;padding:0 18px}
-.section-title{text-align:center;margin-bottom:28px}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#fff;padding:25px;border:1px solid #e8edf5;border-radius:15px;box-shadow:0 5px 20px #17255408}
-.card h3{margin:10px 0}
-.card p{color:#64748b;line-height:1.6}
-.icon{font-size:30px}
-button{background:#2563eb;color:white;padding:12px 18px;border:0;border-radius:9px;cursor:pointer;font-weight:bold}
-button:hover{background:#1d4ed8}
-input,textarea{width:100%;padding:13px;border:1px solid #d6deea;border-radius:9px;font-size:16px;margin:8px 0 14px}
-textarea{min-height:135px}
-.tool-area{margin-top:35px}
-.tool{display:none}
-.tool.active{display:block}
-.result{background:#eff6ff;padding:15px;border-radius:10px;line-height:1.8;margin-top:12px}
-footer{background:#101827;color:#fff;text-align:center;padding:35px 15px;margin-top:60px}
-footer a{color:#bfdbfe;margin:10px;text-decoration:none}
-@media(max-width:600px){header{padding:16px;flex-wrap:wrap;gap:12px}nav a{margin:0 8px 0 0}.hero h1{font-size:31px}}
+  
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #182238;
+  background: #f5f7ff;
+}
+
+header {
+  background: #ffffff;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 20px #18223810;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: #5145cd;
+}
+
+nav a {
+  color: #26334a;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #5145cd;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 18px 65px;
+  background: linear-gradient(135deg, #e8eaff, #f3eaff, #e8f5ff);
+}
+
+.hero h1 {
+  font-size: 43px;
+  margin: 0 0 18px;
+  color: #20204a;
+}
+
+.hero p {
+  color: #64748b;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.search {
+  max-width: 550px;
+  margin: 30px auto 0;
+}
+
+.search input {
+  width: 100%;
+  padding: 18px 20px;
+  border: 2px solid #e0e3f5;
+  border-radius: 14px;
+  font-size: 16px;
+  outline: none;
+  box-shadow: 0 8px 25px #5145cd12;
+}
+
+.search input:focus {
+  border-color: #6558df;
+}
+
+main {
+  max-width: 1150px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-title h2 {
+  font-size: 30px;
+  color: #20204a;
+}
+
+.section-title p {
+  color: #64748b;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 27px;
+  border: 1px solid #e8eaff;
+  border-radius: 18px;
+  box-shadow: 0 7px 25px #20204a0a;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px #5145cd18;
+}
+
+.card h3 {
+  margin: 12px 0;
+  color: #24244c;
+}
+
+.card p {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.icon {
+  font-size: 34px;
+}
+
+button {
+  background: linear-gradient(135deg, #5145cd, #8173ed);
+  color: white;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 4px 3px 4px 0;
+  transition: transform .2s, box-shadow .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px #5145cd35;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d6deea;
+  border-radius: 10px;
+  font-size: 16px;
+  margin: 8px 0 14px;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid #8173ed55;
+  border-color: #6558df;
+}
+
+textarea {
+  min-height: 135px;
+}
+
+.tool-area {
+  margin-top: 40px;
+}
+
+.tool {
+  display: none;
+}
+
+.tool.active {
+  display: block;
+}
+
+.result {
+  background: #f0efff;
+  color: #343078;
+  padding: 16px;
+  border-radius: 11px;
+  line-height: 1.8;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: #17172f;
+  color: white;
+  text-align: center;
+  padding: 45px 15px;
+  margin-top: 65px;
+}
+
+footer a {
+  color: #c7c2ff;
+  margin: 10px;
+  text-decoration: none;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  nav a {
+    margin: 0 10px 0 0;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 60px 16px;
+  }
+
+  .hero h1 {
+    font-size: 31px;
+  }
+
+  .section-title h2 {
+    font-size: 25px;
+  }
+
+  .card {
+    padding: 21px;
+  }
+}
+
 </style>
 </head>
 <body>

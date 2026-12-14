@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Counter - Free Online Word & Character Count Tool | FreeToolBox</title>
+<meta name="description" content="Free online word counter. Instantly count words, characters, sentences and paragraphs, and see reading time. No signup, works in your browser.">
+<link rel="canonical" href="https://rr0200538-creator.github.io/FreeToolBox/word-counter/">
+<meta name="google-site-verification" content="fV5RS7YNDbREb94wC9OqXer4SRVgGb9xC87Vs6onXU0">
+<meta property="og:title" content="Word Counter - Free Online Word & Character Count Tool">
+<meta property="og:description" content="Count words, characters, sentences and paragraphs instantly. Free, fast and private.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How does the word counter count words?", "acceptedAnswer": {"@type": "Answer", "text": "It splits your text wherever there is a space, tab or new line and counts every group of characters as one word."}},
+    {"@type": "Question", "name": "Does the tool save my text?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs inside your browser. Your text is never uploaded or stored."}},
+    {"@type": "Question", "name": "Are spaces included in the character count?", "acceptedAnswer": {"@type": "Answer", "text": "We show both numbers: characters with spaces and characters without spaces."}},
+    {"@type": "Question", "name": "How is reading time calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Reading time assumes an average speed of 200 words per minute. Speaking time assumes 130 words per minute."}},
+    {"@type": "Question", "name": "Is this word counter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is completely free with no signup and no limits."}}
+  ]
+}
+</script>
+<style>
+:root{--primary:#2563eb;--primary-dark:#1d4ed8;--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:var(--card);border-bottom:1px solid var(--border)}
+.nav{max-width:900px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;font-size:1.3rem;color:var(--text)}
+.logo span{color:var(--primary)}
+.nav nav a{margin-left:16px;color:var(--text);font-weight:500}
+main{max-width:900px;margin:0 auto;padding:24px 16px}
+.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+h1{font-size:2rem;line-height:1.25;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+textarea{width:100%;min-height:220px;padding:14px;border:1px solid var(--border);border-radius:10px;font-size:1rem;font-family:inherit;resize:vertical;outline:none}
+textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--primary)}
+.stat small{color:var(--muted);font-size:.82rem}
+.btns{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+button{padding:10px 18px;border:0;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer}
+.b1{background:var(--primary);color:#fff}
+.b1:hover{background:var(--primary-dark)}
+.b2{background:#e2e8f0;color:var(--text)}
+.b2:hover{background:#cbd5e1}
+.kw{margin-top:16px}
+.kw h3{font-size:1rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#eff6ff;color:var(--primary-dark);border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;font-size:.88rem}
+section.info{margin-top:32px}
+section.info h2{font-size:1.4rem;margin-bottom:10px}
+section.info p,section.info li{margin-bottom:8px}
+section.info ol,section.info ul{padding-left:22px}
+details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--muted)}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.related a{display:block;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text);font-weight:600}
+.related a:hover{border-color:var(--primary);text-decoration:none}
+footer{margin-top:40px;background:var(--card);border-top:1px solid var(--border);text-align:center;padding:22px 16px;color:var(--muted);font-size:.92rem}
+footer a{margin:0 8px}
+@media(max-width:520px){h1{font-size:1.6rem}.nav nav a{margin-left:10px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="../">Free<span>ToolBox</span></a>
+    <nav>
+      <a href="../#tools">Tools</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="crumbs"><a href="../">Home</a> &rsaquo; Word Counter</div>
+
+  <h1>Word Counter</h1>
+  <p class="sub">Count words, characters, sentences and paragraphs instantly. Free, fast and private.</p>
+
+  <div class="card">
+    <textarea id="text" placeholder="Type or paste your text here..." aria-label="Text to count"></textarea>
+
+    <div class="stats">
+      <div class="stat"><b id="words">0</b><small>Words</small></div>
+      <div class="stat"><b id="chars">0</b><small>Characters</small></div>
+      <div class="stat"><b id="charsNoSpace">0</b><small>No spaces</small></div>
+      <div class="stat"><b id="sentences">0</b><small>Sentences</small></div>
+      <div class="stat"><b id="paragraphs">0</b><small>Paragraphs</small></div>
+      <div class="stat"><b id="readTime">0 sec</b><small>Reading time</small></div>
+      <div class="stat"><b id="speakTime">0 sec</b><small>Speaking time</small></div>
+    </div>
+
+    <div class="kw">
+      <h3>Top keywords</h3>
+      <div class="chips" id="keywords"><span style="color:#64748b;font-size:.9rem">Start typing to see your most used words.</span></div>
+    </div>
+
+    <div class="btns">
+      <button class="b1" id="copyBtn" type="button">Copy Text</button>
+      <button class="b2" id="clearBtn" type="button">Clear</button>
+    </div>
+  </div>
+
+  <section class="info">
+    <h2>How to Use the Word Counter</h2>
+    <ol>
+      <li>Type or paste your text into the box above.</li>
+      <li>Your word, character, sentence and paragraph counts update instantly.</li>
+      <li>Check the reading time and the most used words.</li>
+      <li>Use the Copy button to copy your text, or Clear to start again.</li>
+    </ol>
+  </section>
+
+  <section class="info">
+    <h2>Why Use a Word Counter?</h2>
+    <p>Many writing tasks have strict limits. Students need to meet essay requirements, bloggers aim for a target length for SEO, and social media posts have character limits. A word counter tells you exactly where you stand without counting by hand.</p>
+    <ul>
+      <li><b>Students:</b> match the word count of essays and assignments.</li>
+      <li><b>Bloggers and SEO writers:</b> check article length and keyword use.</li>
+      <li><b>Social media:</b> stay within limits for posts, bios and captions.</li>
+      <li><b>Professionals:</b> keep emails, reports and proposals short and clear.</li>
+    </ul>
+    <p>Your text stays on your device. Nothing is uploaded, saved or shared.</p>
+  </section>
+
+  <section class="info">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+      <summary>How does the word counter count words?</summary>
+      <p>It splits your text wherever there is a space, tab or new line and counts every group of characters as one word.</p>
+    </details>
+    <details>
+      <summary>Does the tool save my text?</summary>
+      <p>No. Everything runs inside your browser. Your text is never uploaded or stored.</p>
+    </details>
+    <details>
+      <summary>Are spaces included in the character count?</summary>
+      <p>We show both numbers: characters with spaces and characters without spaces.</p>
+    </details>
+    <details>
+      <summary>How is reading time calculated?</summary>
+      <p>Reading time assumes an average speed of 200 words per minute. Speaking time assumes 130 words per minute.</p>
+    </details>
+    <details>
+      <summary>Is this word counter free?</summary>
+      <p>Yes, it is completely free with no signup and no limits.</p>
+    </details>
+  </section>
+
+  <section class="info">
+    <h2>More Free Tools</h2>
+    <div class="related">
+      <a href="../#tools">SEO Title Checker</a>
+      <a href="../#tools">Keyword Density Checker</a>
+      <a href="../#tools">Case Converter</a>
+      <a href="../#tools">Reading Time Calculator</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>FreeToolBox</b> &mdash; Free tools. Simple solutions.</p>
+  <p style="margin-top:8px">
+    <a href="../">Home</a>
+    <a href="../#about">About</a>
+    <a href="../#contact">Contact</a>
+    <a href="../privacy-policy/">Privacy Policy</a>
+    <a href="../terms/">Terms</a>
+  </p>
+  <p style="margin-top:8px">&copy; 2026 FreeToolBox. All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+  var ta = document.getElementById('text');
+  var stop = ['the','a','an','and','or','but','is','are','was','were','to','of','in','on','at','for','with','as','by','it','this','that','from','be','have','has','i','you','he','she','we','they','my','your','our','their','not','so','if','do','does','will','can'];
+
+  function fmt(sec){
+    if(sec < 60) return sec + ' sec';
+    var m = Math.floor(sec/60), s = sec % 60;
+    return m + ' min' + (s ? ' ' + s + ' sec' : '');
+  }
+
+  function update(){
+    var t = ta.value;
+    var trimmed = t.trim();
+    var wordsArr = trimmed ? trimmed.split(/\s+/) : [];
+    var words = wordsArr.length;
+    var sentences = trimmed ? (trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []).filter(function(s){return s.trim().length;}).length : 0;
+    var paragraphs = trimmed ? trimmed.split(/\n\s*\n/).filter(function(p){return p.trim().length;}).length : 0;
+
+    document.getElementById('words').textContent = words;
+    document.getElementById('chars').textContent = t.length;
+    document.getElementById('charsNoSpace').textContent = t.replace(/\s/g,'').length;
+    document.getElementById('sentences').textContent = sentences;
+    document.getElementById('paragraphs').textContent = paragraphs;
+    document.getElementById('readTime').textContent = fmt(Math.round(words / 200 * 60));
+    document.getElementById('speakTime').textContent = fmt(Math.round(words / 130 * 60));
+
+    var counts = {};
+    wordsArr.forEach(function(w){
+      w = w.toLowerCase().replace(/[^\p{L}\p{N}']/gu,'');
+      if(w.length > 2 && stop.indexOf(w) === -1){ counts[w] = (counts[w] || 0) + 1; }
+    });
+    var top = Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];}).slice(0,8);
+    var box = document.getElementById('keywords');
+    box.innerHTML = '';
+    if(!top.length){
+      var span = document.createElement('span');
+      span.style.cssText = 'color:#64748b;font-size:.9rem';
+      span.textContent = 'Start typing to see your most used words.';
+      box.appendChild(span);
+    } else {
+      top.forEach(function(w){
+        var c = document.createElement('span');
+        c.className = 'chip';
+        c.textContent = w + ' (' + counts[w] + ')';
+        box.appendChild(c);
+      });
+    }
+  }
+
+  ta.addEventListener('input', update);
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    ta.value = '';
+    update();
+    ta.focus();
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var btn = this;
+    function done(){
+      btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = 'Copy Text'; }, 1500);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done);
+    } else {
+      ta.select();
+      document.execCommand('copy');
+      done();
+    }
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

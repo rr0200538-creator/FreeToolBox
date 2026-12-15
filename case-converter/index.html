@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Converter - UPPERCASE, lowercase, Title Case Online | FreeToolBox</title>
+<meta name="description" content="Free online case converter. Change text to UPPERCASE, lowercase, Title Case, Sentence case or aLtErNaTiNg case in one click. No signup, works in your browser.">
+<link rel="canonical" href="https://rr0200538-creator.github.io/FreeToolBox/case-converter/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is a case converter?", "acceptedAnswer": {"@type": "Answer", "text": "A case converter changes the capital and small letters of your text, for example from lowercase to UPPERCASE or to Title Case, without retyping it."}},
+    {"@type": "Question", "name": "What is the difference between Title Case and Sentence case?", "acceptedAnswer": {"@type": "Answer", "text": "Title Case capitalizes the first letter of every word. Sentence case capitalizes only the first letter of each sentence."}},
+    {"@type": "Question", "name": "Does the tool save my text?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs inside your browser. Your text is never uploaded or stored."}},
+    {"@type": "Question", "name": "Is this case converter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is completely free with no signup and no limits."}}
+  ]
+}
+</script>
+<style>
+:root{--primary:#2563eb;--primary-dark:#1d4ed8;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:var(--card);border-bottom:1px solid var(--border)}
+.nav{max-width:900px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;font-size:1.3rem;color:var(--text)}
+.logo span{color:var(--primary)}
+.nav nav a{margin-left:16px;color:var(--text);font-weight:500}
+main{max-width:900px;margin:0 auto;padding:24px 16px}
+.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+h1{font-size:2rem;line-height:1.25;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+textarea{width:100%;min-height:220px;padding:14px;border:1px solid var(--border);border-radius:10px;font-size:1rem;font-family:inherit;resize:vertical;outline:none}
+textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.count{margin-top:8px;font-size:.9rem;color:var(--muted)}
+.btns{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+button{padding:10px 16px;border:0;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer}
+.b1{background:var(--primary);color:#fff}
+.b1:hover{background:var(--primary-dark)}
+.b2{background:#e2e8f0;color:var(--text)}
+.b2:hover{background:#cbd5e1}
+.sep{margin-top:16px;border-top:1px solid var(--border);padding-top:4px}
+section.info{margin-top:32px}
+section.info h2{font-size:1.4rem;margin-bottom:10px}
+section.info p,section.info li{margin-bottom:8px}
+section.info ol,section.info ul{padding-left:22px}
+details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--muted)}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.related a{display:block;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text);font-weight:600}
+.related a:hover{border-color:var(--primary);text-decoration:none}
+footer{margin-top:40px;background:var(--card);border-top:1px solid var(--border);text-align:center;padding:22px 16px;color:var(--muted);font-size:.92rem}
+footer a{margin:0 8px}
+@media(max-width:520px){h1{font-size:1.6rem}.nav nav a{margin-left:10px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="../">Free<span>ToolBox</span></a>
+    <nav>
+      <a href="../#tools">Tools</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="crumbs"><a href="../">Home</a> &rsaquo; Case Converter</div>
+
+  <h1>Case Converter</h1>
+  <p class="sub">Change your text to UPPERCASE, lowercase, Title Case and more in one click. Free, fast and private.</p>
+
+  <div class="card">
+    <textarea id="text" placeholder="Type or paste your text here..." aria-label="Text to convert"></textarea>
+    <div class="count" id="count">0 characters | 0 words</div>
+
+    <div class="btns">
+      <button class="b1" data-mode="upper" type="button">UPPERCASE</button>
+      <button class="b1" data-mode="lower" type="button">lowercase</button>
+      <button class="b1" data-mode="title" type="button">Title Case</button>
+      <button class="b1" data-mode="sentence" type="button">Sentence case</button>
+      <button class="b1" data-mode="alt" type="button">aLtErNaTiNg</button>
+    </div>
+
+    <div class="btns sep">
+      <button class="b2" id="copyBtn" type="button">Copy Text</button>
+      <button class="b2" id="clearBtn" type="button">Clear</button>
+    </div>
+  </div>
+
+  <section class="info">
+    <h2>How to Use the Case Converter</h2>
+    <ol>
+      <li>Type or paste your text into the box above.</li>
+      <li>Click the case you want: UPPERCASE, lowercase, Title Case, Sentence case or aLtErNaTiNg.</li>
+      <li>Your text changes right in the box.</li>
+      <li>Click Copy Text and paste it where you need it.</li>
+    </ol>
+  </section>
+
+  <section class="info">
+    <h2>Which Case Should I Use?</h2>
+    <ul>
+      <li><b>UPPERCASE:</b> all capital letters. Good for short headings, labels and emphasis.</li>
+      <li><b>lowercase:</b> all small letters. Useful for fixing text typed with Caps Lock on, or for emails and usernames.</li>
+      <li><b>Title Case:</b> the first letter of every word is capital. Common for article titles, headings and book names.</li>
+      <li><b>Sentence case:</b> only the first letter of each sentence is capital. Best for normal writing and paragraphs.</li>
+      <li><b>aLtErNaTiNg:</b> letters switch between small and capital. Used for fun or stylized text.</li>
+    </ul>
+    <p>Your text stays on your device. Nothing is uploaded, saved or shared.</p>
+  </section>
+
+  <section class="info">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+      <summary>What is a case converter?</summary>
+      <p>A case converter changes the capital and small letters of your text, for example from lowercase to UPPERCASE or to Title Case, without retyping it.</p>
+    </details>
+    <details>
+      <summary>What is the difference between Title Case and Sentence case?</summary>
+      <p>Title Case capitalizes the first letter of every word. Sentence case capitalizes only the first letter of each sentence.</p>
+    </details>
+    <details>
+      <summary>Does the tool save my text?</summary>
+      <p>No. Everything runs inside your browser. Your text is never uploaded or stored.</p>
+    </details>
+    <details>
+      <summary>Is this case converter free?</summary>
+      <p>Yes, it is completely free with no signup and no limits.</p>
+    </details>
+  </section>
+
+  <section class="info">
+    <h2>More Free Tools</h2>
+    <div class="related">
+      <a href="../word-counter/">Word Counter</a>
+      <a href="../password-generator/">Password Generator</a>
+      <a href="../#tools">SEO Title Checker</a>
+      <a href="../#tools">Reading Time Calculator</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>FreeToolBox</b> &mdash; Free tools. Simple solutions.</p>
+  <p style="margin-top:8px">
+    <a href="../">Home</a>
+    <a href="../#about">About</a>
+    <a href="../#contact">Contact</a>
+    <a href="../privacy-policy/">Privacy Policy</a>
+    <a href="../terms/">Terms</a>
+  </p>
+  <p style="margin-top:8px">&copy; 2026 FreeToolBox. All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+  var ta = document.getElementById('text');
+
+  function updateCount(){
+    var t = ta.value.trim();
+    var words = t ? t.split(/\s+/).length : 0;
+    document.getElementById('count').textContent = ta.value.length + ' characters | ' + words + ' words';
+  }
+
+  function convert(mode){
+    var t = ta.value;
+    if(mode === 'upper'){
+      t = t.toUpperCase();
+    } else if(mode === 'lower'){
+      t = t.toLowerCase();
+    } else if(mode === 'title'){
+      t = t.toLowerCase().replace(/(^|\s)(\S)/g, function(m, a, b){ return a + b.toUpperCase(); });
+    } else if(mode === 'sentence'){
+      t = t.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu, function(m, a, b){ return a + b.toUpperCase(); });
+    } else if(mode === 'alt'){
+      var i = 0;
+      t = Array.from(t.toLowerCase()).map(function(c){
+        if(/\p{L}/u.test(c)){
+          i++;
+          return i % 2 === 0 ? c.toUpperCase() : c;
+        }
+        return c;
+      }).join('');
+    }
+    ta.value = t;
+    updateCount();
+  }
+
+  document.querySelectorAll('button[data-mode]').forEach(function(b){
+    b.addEventListener('click', function(){ convert(b.getAttribute('data-mode')); });
+  });
+
+  ta.addEventListener('input', updateCount);
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    ta.value = '';
+    updateCount();
+    ta.focus();
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var btn = this;
+    function done(){
+      btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = 'Copy Text'; }, 1500);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done);
+    } else {
+      ta.select();
+      document.execCommand('copy');
+      done();
+    }
+  });
+
+  updateCount();
+})();
+</script>
+</body>
+  </html>

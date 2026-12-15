@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,13 +9,14 @@
   gtag('config', 'G-ZTC1JBTBE7');
 </script>
 
-  <meta name="google-site-verification" content="fV5RS7YNDbREb94wC9OqXer4SRVgGb9xC87Vs6onXU0" />
+<meta name="google-site-verification" content="fV5RS7YNDbREb94wC9OqXer4SRVgGb9xC87Vs6onXU0" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="FreeToolBox offers 10 free online tools including Word Counter, SEO Title Checker, Keyword Density Checker, Case Converter, Number to Words, URL Encoder and Password Generator. Fast, simple and free tools with no signup required.">
+<link rel="canonical" href="https://rr0200538-creator.github.io/FreeToolBox/">
 <title>FreeToolBox - 10 Free Online Text & SEO Tools</title>
 <style>
-  
+
 * {
   box-sizing: border-box;
 }
@@ -153,7 +153,8 @@ main {
   font-size: 34px;
 }
 
-button {
+button, .btn {
+  display: inline-block;
   background: linear-gradient(135deg, #5145cd, #8173ed);
   color: white;
   padding: 13px 20px;
@@ -161,11 +162,14 @@ button {
   border-radius: 10px;
   cursor: pointer;
   font-weight: bold;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  text-decoration: none;
   margin: 4px 3px 4px 0;
   transition: transform .2s, box-shadow .2s;
 }
 
-button:hover {
+button:hover, .btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 15px #5145cd35;
 }
@@ -281,21 +285,28 @@ footer a {
 <p>Choose a tool and start using it instantly.</p>
 </div>
 <div class="tools" id="toolCards">
-<div class="card" data-name="word counter">
+<div class="card">
 <div class="icon">📝</div>
 <h3>Word Counter</h3>
-<p>Count words, characters and sentences in your text.</p>
-<button onclick="openTool('word')">Use Tool</button>
+<p>Count words, characters, sentences and paragraphs, and see reading time.</p>
+<a class="btn" href="word-counter/">Use Tool</a>
 </div>
 
-<div class="card" data-name="seo title checker">
+<div class="card">
+<div class="icon">🔐</div>
+<h3>Password Generator</h3>
+<p>Generate strong, random and secure passwords instantly. Choose length and characters.</p>
+<a class="btn" href="password-generator/">Use Tool</a>
+</div>
+
+<div class="card">
 <div class="icon">🔎</div>
 <h3>SEO Title Checker</h3>
 <p>Analyze your SEO title length and check whether your page title is optimized for search engines and easy to read.</p>
 <button onclick="openTool('seo')">Use Tool</button>
 </div>
 
-<div class="card" data-name="keyword density checker">
+<div class="card">
 <div class="icon">📊</div>
 <h3>Keyword Density Checker</h3>
 <p>Analyze keyword frequency and density in your text to improve content relevance and support your SEO strategy.</p>
@@ -305,14 +316,6 @@ footer a {
 </section>
 
 <section class="tool-area">
-<div class="card tool" id="word">
-<h2>Word Counter</h2>
-<p>Enter your text below.</p>
-<textarea id="words" oninput="countWords()" placeholder="Type or paste your text..."></textarea>
-<div class="result" id="wordResult">Words: 0 | Characters: 0 | Sentences: 0</div>
-<button onclick="closeTools()">Back to Tools</button>
-</div>
-
 <div class="card tool" id="seo">
 <h2>SEO Title Checker</h2>
 <p>Enter your page title.</p>
@@ -333,75 +336,6 @@ footer a {
 </div>
 </section>
 
-<section id="about" class="card" style="margin-top:40px">
-<h2>About FreeToolBox</h2>
-<p>FreeToolBox provides easy-to-use online tools for writing, SEO and productivity. Our tools work directly in your browser and do not require paid APIs or account registration.</p>
-</section>
-
-<section id="contact" class="card" style="margin-top:20px">
-<h2>Contact Us</h2>
-<p>Have a question or suggestion? We welcome your feedback.</p>
-<p>Contact: <a href="mailto:rr0200538@gmail.com">rr0200538@gmail.com</a></p>
-</section>
-</main>
-
-<footer>
-<h2>FreeToolBox</h2>
-<p>Free tools. Simple solutions.</p>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-<p>© 2026 FreeToolBox. All rights reserved.</p>
-</footer>
-
-<script>
-function openTool(id){
-closeTools();
-document.getElementById(id).classList.add('active');
-document.querySelector('.tool-area').scrollIntoView({behavior:'smooth'});
-}
-function closeTools(){
-document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
-document.getElementById('tools').scrollIntoView({behavior:'smooth'});
-}
-
-function filterTools(){
-  let q = document.getElementById('search').value.toLowerCase().trim();
-
-  document.querySelectorAll('#toolCards .card, #extraTools .card').forEach(card => {
-    let name = card.innerText.toLowerCase();
-    card.style.display = name.includes(q) ? 'block' : 'none';
-  });
-}
-
-function countWords(){
-let t=document.getElementById('words').value;
-let clean=t.trim();
-let words=clean?clean.split(/\s+/).length:0;
-let sentences=clean?(clean.match(/[.!?]+/g)||[]).length:0;
-document.getElementById('wordResult').innerHTML=
-'Words: '+words+'<br>Characters: '+t.length+'<br>Sentences: '+sentences;
-}
-function checkTitle(){
-let t=document.getElementById('titleInput').value.trim();
-let n=t.length;
-let msg=!n?'Please enter a title.':n<30?'Your title is quite short.':n<=60?'Good title length.':'Your title may be too long.';
-document.getElementById('titleResult').textContent='Characters: '+n+'. '+msg;
-}
-function checkKeyword(){
-let t=document.getElementById('keywordText').value.toLowerCase();
-let k=document.getElementById('keywordInput').value.trim().toLowerCase();
-if(!t.trim()||!k){
-document.getElementById('keywordResult').textContent='Please enter both text and keyword.';
-return;
-}
-let escaped=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-let count=(t.match(new RegExp(escaped,'g'))||[]).length;
-let total=t.trim().split(/\s+/).length;
-let density=(count*k.split(/\s+/).length/total*100).toFixed(2);
-document.getElementById('keywordResult').textContent=
-'Occurrences: '+count+' | Total words: '+total+' | Density: '+density+'%';
-}
-</script>
 <section class="tool-area" id="extraTools">
   <div class="section-title">
     <h2>More Free Tools</h2>
@@ -445,17 +379,8 @@ document.getElementById('keywordResult').textContent=
     </div>
 
     <div class="card">
-      <h3>🔐 Password Generator</h3>
-      <p>Generate secure random passwords instantly with this free online password generator. Choose your preferred password length.</p>
-      <input id="passLength" type="number" min="8" max="64" value="16" placeholder="Password length">
-      <button onclick="generatePass()">Generate Password</button>
-      <div class="result" id="passResult">Your password appears here.</div>
-<button onclick="copyPass()">Copy Password</button>
-</div>
-
-<div class="card">
       <h3>🔄 Text Reverser</h3>
-  <p>Reverse your text instantly with this free online text reverser tool. Turn your text backwards in one click.</p>
+      <p>Reverse your text instantly with this free online text reverser tool. Turn your text backwards in one click.</p>
       <textarea id="reverseText" placeholder="Enter text"></textarea>
       <button onclick="reverseText()">Reverse Text</button>
       <div class="result" id="reverseResult">Result appears here.</div>
@@ -471,88 +396,128 @@ document.getElementById('keywordResult').textContent=
   </div>
 </section>
 
+<section id="about" class="card" style="margin-top:40px">
+<h2>About FreeToolBox</h2>
+<p>FreeToolBox provides easy-to-use online tools for writing, SEO and productivity. Our tools work directly in your browser and do not require paid APIs or account registration.</p>
+</section>
+
+<section id="contact" class="card" style="margin-top:20px">
+<h2>Contact Us</h2>
+<p>Have a question or suggestion? We welcome your feedback.</p>
+<p>Contact: <a href="mailto:rr0200538@gmail.com">rr0200538@gmail.com</a></p>
+</section>
+</main>
+
+<footer>
+<h2>FreeToolBox</h2>
+<p>Free tools. Simple solutions.</p>
+<a href="#tools">Tools</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<a href="privacy-policy/">Privacy Policy</a>
+<a href="terms/">Terms</a>
+<p>© 2026 FreeToolBox. All rights reserved.</p>
+</footer>
+
 <script>
+function openTool(id){
+  closeTools(true);
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function closeTools(stay){
+  document.querySelectorAll('.tool').forEach(function(x){ x.classList.remove('active'); });
+  if(!stay){
+    document.getElementById('tools').scrollIntoView({behavior:'smooth'});
+  }
+}
+
+function filterTools(){
+  var q = document.getElementById('search').value.toLowerCase().trim();
+  document.querySelectorAll('#toolCards .card, #extraTools .card').forEach(function(card){
+    var name = card.innerText.toLowerCase();
+    card.style.display = name.includes(q) ? 'block' : 'none';
+  });
+}
+
+function checkTitle(){
+  var t = document.getElementById('titleInput').value.trim();
+  var n = t.length;
+  var msg = !n ? 'Please enter a title.' : n < 30 ? 'Your title is quite short.' : n <= 60 ? 'Good title length.' : 'Your title may be too long.';
+  document.getElementById('titleResult').textContent = 'Characters: ' + n + '. ' + msg;
+}
+
+function checkKeyword(){
+  var t = document.getElementById('keywordText').value.toLowerCase();
+  var k = document.getElementById('keywordInput').value.trim().toLowerCase();
+  if(!t.trim() || !k){
+    document.getElementById('keywordResult').textContent = 'Please enter both text and keyword.';
+    return;
+  }
+  var escaped = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  var count = (t.match(new RegExp(escaped, 'g')) || []).length;
+  var total = t.trim().split(/\s+/).length;
+  var density = (count * k.split(/\s+/).length / total * 100).toFixed(2);
+  document.getElementById('keywordResult').textContent =
+    'Occurrences: ' + count + ' | Total words: ' + total + ' | Density: ' + density + '%';
+}
+
 function caseConvert(type) {
-  let t = document.getElementById('caseText').value;
+  var t = document.getElementById('caseText').value;
   if (type === 'upper') t = t.toUpperCase();
   if (type === 'lower') t = t.toLowerCase();
   if (type === 'title') {
-    t = t.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    t = t.toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); });
   }
   document.getElementById('caseResult').textContent = t;
 }
 
 function numberWords() {
-  const n = Number(document.getElementById('numberInput').value);
-  const out = document.getElementById('numberResult');
+  var n = Number(document.getElementById('numberInput').value);
+  var out = document.getElementById('numberResult');
   if (!Number.isInteger(n) || n < 0 || n > 999999) {
     out.textContent = 'Enter a whole number from 0 to 999999.';
     return;
   }
-  const ones = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
-  const tens = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  var ones = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  var tens = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
   function small(x) {
     if (x < 20) return ones[x];
     if (x < 100) return tens[Math.floor(x/10)] + (x%10 ? '-' + ones[x%10] : '');
     return ones[Math.floor(x/100)] + ' hundred' + (x%100 ? ' ' + small(x%100) : '');
   }
-  let result = n >= 1000
+  var result = n >= 1000
     ? small(Math.floor(n/1000)) + ' thousand' + (n%1000 ? ' ' + small(n%1000) : '')
     : small(n);
   out.textContent = result;
 }
 
 function removeSpaces() {
-  const t = document.getElementById('spaceText').value;
+  var t = document.getElementById('spaceText').value;
   document.getElementById('spaceResult').textContent = t.trim().replace(/\s+/g, ' ');
 }
 
 function urlConvert(type) {
-  const t = document.getElementById('urlText').value;
-  const out = document.getElementById('urlResult');
+  var t = document.getElementById('urlText').value;
+  var out = document.getElementById('urlResult');
   try {
     out.textContent = type === 'encode' ? encodeURIComponent(t) : decodeURIComponent(t);
-  } catch {
+  } catch (e) {
     out.textContent = 'Invalid encoded text.';
   }
 }
 
-function generatePass() {
-  const len = Number(document.getElementById('passLength').value);
-  const out = document.getElementById('passResult');
-  if (!Number.isInteger(len) || len < 8 || len > 64) {
-    out.textContent = 'Choose a length between 8 and 64.';
-    return;
-  }
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
-  const random = new Uint32Array(len);
-  crypto.getRandomValues(random);
-  out.textContent = Array.from(random, x => chars[x % chars.length]).join('');
-}
-
 function reverseText() {
-  const t = document.getElementById('reverseText').value;
+  var t = document.getElementById('reverseText').value;
   document.getElementById('reverseResult').textContent = Array.from(t).reverse().join('');
 }
 
 function readingTime() {
-  const t = document.getElementById('readingText').value.trim();
-  const words = t ? t.split(/\s+/).length : 0;
-  const minutes = Math.ceil(words / 200);
+  var t = document.getElementById('readingText').value.trim();
+  var words = t ? t.split(/\s+/).length : 0;
+  var minutes = Math.ceil(words / 200);
   document.getElementById('readingResult').textContent =
     words + ' words · About ' + minutes + ' minute(s) to read.';
-}
-  function copyPass() {
-  const pass = document.getElementById('passResult').textContent;
-
-  if (!pass || pass === 'Your password appears here.' || pass.startsWith('Choose')) {
-    alert('First generate a password.');
-    return;
-  }
-
-  navigator.clipboard.writeText(pass)
-    .then(() => alert('Password copied!'))
-    .catch(() => alert('Copy failed. Please try again.'));
 }
 </script>
 

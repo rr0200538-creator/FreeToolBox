@@ -34,7 +34,9 @@ main{max-width:900px;margin:0 auto;padding:24px 16px}
 h1{font-size:2rem;line-height:1.25;margin-bottom:8px}
 .sub{color:var(--muted);margin-bottom:20px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.out{width:100%;padding:14px;border:1px solid var(--border);border-radius:10px;font-size:1.15rem;font-family:Consolas,Menlo,monospace;background:var(--bg);word-break:break-all;min-height:56px}
+.lbl{display:block;font-size:.92rem;color:var(--muted);margin-bottom:6px}
+#pw{width:100%;padding:14px;border:1px solid var(--border);border-radius:10px;font-size:1.15rem;font-family:Consolas,Menlo,monospace;background:var(--bg);color:var(--text);outline:none}
+#pw:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
 .strength{margin-top:10px;font-size:.92rem;color:var(--muted)}
 .bar{height:8px;background:var(--border);border-radius:99px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#ef4444;transition:width .2s,background .2s}
@@ -85,7 +87,8 @@ footer a{margin:0 8px}
   <p class="sub">Create strong, random passwords instantly. Free, fast and private.</p>
 
   <div class="card">
-    <div class="out" id="pw" aria-live="polite">Click Generate</div>
+    <label class="lbl" for="pw">Your password (you can edit it, or type your own to check its strength)</label>
+    <input type="text" id="pw" placeholder="Click Generate, or type here..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
     <div class="strength">Strength: <b id="strText">-</b>
       <div class="bar"><i id="strBar"></i></div>
     </div>
@@ -116,6 +119,7 @@ footer a{margin:0 8px}
       <li>Click Generate Password to create a new one.</li>
       <li>Click Copy Password, then paste it into your account's password field.</li>
     </ol>
+    <p>You can also type your own password in the box to see how strong it is.</p>
   </section>
 
   <section class="info">
@@ -192,6 +196,28 @@ footer a{margin:0 8px}
     return a[0] % n;
   }
 
+  function setStrength(pct, label, color){
+    var bar = document.getElementById('strBar');
+    bar.style.width = pct + '%';
+    bar.style.background = color || '#ef4444';
+    document.getElementById('strText').textContent = label;
+  }
+
+  function rate(){
+    var p = pw.value;
+    if(!p){ setStrength(0, '-'); return; }
+    var kinds = 0;
+    if(/[a-z]/.test(p)) kinds++;
+    if(/[A-Z]/.test(p)) kinds++;
+    if(/[0-9]/.test(p)) kinds++;
+    if(/[^A-Za-z0-9]/.test(p)) kinds++;
+    var score = p.length + kinds * 4;
+    if(score < 16) setStrength(25, 'Weak', '#ef4444');
+    else if(score < 22) setStrength(50, 'Fair', '#f59e0b');
+    else if(score < 30) setStrength(75, 'Strong', '#22c55e');
+    else setStrength(100, 'Very strong', '#16a34a');
+  }
+
   function generate(){
     var len = parseInt(lenEl.value, 10);
     var chosen = [];
@@ -199,10 +225,12 @@ footer a{margin:0 8px}
       if(document.getElementById(k).checked) chosen.push(sets[k]);
     });
     if(!chosen.length){
-      pw.textContent = 'Select at least one option';
+      pw.value = '';
+      pw.placeholder = 'Select at least one option';
       setStrength(0, '-');
       return;
     }
+    pw.placeholder = 'Click Generate, or type here...';
     var all = chosen.join('');
     var out = [];
     chosen.forEach(function(s){ out.push(s[rand(s.length)]); });
@@ -211,25 +239,11 @@ footer a{margin:0 8px}
       var j = rand(i + 1);
       var t = out[i]; out[i] = out[j]; out[j] = t;
     }
-    out = out.slice(0, len);
-    pw.textContent = out.join('');
-    rate(len, chosen.length);
+    pw.value = out.slice(0, len).join('');
+    rate();
   }
 
-  function setStrength(pct, label, color){
-    var bar = document.getElementById('strBar');
-    bar.style.width = pct + '%';
-    bar.style.background = color || '#ef4444';
-    document.getElementById('strText').textContent = label;
-  }
-
-  function rate(len, kinds){
-    var score = len + kinds * 4;
-    if(score < 16) setStrength(25, 'Weak', '#ef4444');
-    else if(score < 22) setStrength(50, 'Fair', '#f59e0b');
-    else if(score < 30) setStrength(75, 'Strong', '#22c55e');
-    else setStrength(100, 'Very strong', '#16a34a');
-  }
+  pw.addEventListener('input', rate);
 
   lenEl.addEventListener('input', function(){
     lenVal.textContent = lenEl.value;
@@ -242,20 +256,16 @@ footer a{margin:0 8px}
 
   document.getElementById('copyBtn').addEventListener('click', function(){
     var btn = this;
-    var text = pw.textContent;
-    if(text === 'Click Generate' || text === 'Select at least one option') return;
+    if(!pw.value) return;
     function done(){
       btn.textContent = 'Copied!';
       setTimeout(function(){ btn.textContent = 'Copy Password'; }, 1500);
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done);
+      navigator.clipboard.writeText(pw.value).then(done);
     } else {
-      var r = document.createRange();
-      r.selectNodeContents(pw);
-      var s = window.getSelection();
-      s.removeAllRanges();
-      s.addRange(r);
+      pw.select();
+      pw.setSelectionRange(0, 99999);
       document.execCommand('copy');
       done();
     }
@@ -265,4 +275,4 @@ footer a{margin:0 8px}
 })();
 </script>
 </body>
-      </html>
+</html>

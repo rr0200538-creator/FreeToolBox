@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Encoder / Decoder - Free Online Tool | FreeToolBox</title>
+<meta name="description" content="Free online URL encoder and decoder. Encode special characters in a URL or decode percent-encoded text instantly. No signup, works in your browser.">
+<link rel="canonical" href="https://rr0200538-creator.github.io/FreeToolBox/url-encoder/">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Roboto,Arial,sans-serif;background:#f4f6ff;color:#22204d;line-height:1.7}
+  header{background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  header a.logo{font-size:24px;font-weight:700;color:#5046c8;text-decoration:none}
+  header nav a{margin-left:14px;color:#22204d;text-decoration:none;font-weight:500}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:30px;line-height:1.25;margin:10px 0}
+  h2{font-size:22px;margin-top:32px}
+  .card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(80,70,200,.08);margin:20px 0}
+  textarea{width:100%;min-height:130px;padding:12px;border:1px solid #cfd6e6;border-radius:12px;font-size:16px;font-family:monospace}
+  button{background:linear-gradient(135deg,#5046c8,#7b6ae6);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:16px;font-weight:600;margin:12px 8px 0 0;cursor:pointer}
+  button.alt{background:#e8e6fb;color:#3b33a8}
+  #result{background:#efedff;border-radius:12px;padding:14px;margin-top:14px;word-break:break-all;min-height:52px}
+  details{background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0}
+  summary{font-weight:600;cursor:pointer}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+  footer{text-align:center;padding:20px;font-size:14px;color:#667}
+  footer a{color:#5046c8;margin:0 8px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="../">FreeToolBox</a>
+  <nav><a href="../">All Tools</a></nav>
+</header>
+
+<main>
+  <h1>URL Encoder / Decoder</h1>
+  <p>Encode a URL into a safe format or decode an encoded URL back to normal text. Free, instant, and nothing is uploaded.</p>
+
+  <div class="card">
+    <textarea id="input" placeholder="Enter URL or encoded text"></textarea>
+    <button id="encodeBtn">Encode</button>
+    <button id="decodeBtn">Decode</button>
+    <button id="copyBtn" class="alt">Copy Result</button>
+    <div id="result">Result appears here.</div>
+  </div>
+
+  <h2>How to use this URL encoder and decoder</h2>
+  <p>Paste your text or link into the box. Click <strong>Encode</strong> to convert special characters into percent-encoded form, or click <strong>Decode</strong> to turn an encoded link back into readable text. Use <strong>Copy Result</strong> to copy the output.</p>
+
+  <h2>What is URL encoding?</h2>
+  <p>A URL can only contain a limited set of safe characters. Characters like spaces, &amp;, ?, # and non-English letters must be converted before they are used in a link. URL encoding (also called percent-encoding) replaces each unsafe character with a % sign followed by two hexadecimal digits. This makes sure browsers and servers read the link correctly.</p>
+
+  <h2>Example</h2>
+  <table>
+    <tr><th>Original</th><th>Encoded</th></tr>
+    <tr><td>hello world</td><td>hello%20world</td></tr>
+    <tr><td>a&amp;b=c</td><td>a%26b%3Dc</td></tr>
+    <tr><td>https://example.com/?q=free tools</td><td>https%3A%2F%2Fexample.com%2F%3Fq%3Dfree%20tools</td></tr>
+  </table>
+
+  <h2>When do you need it?</h2>
+  <p>You need URL encoding when you add search terms to a link, pass data in query strings, build API requests, share links that contain spaces or symbols, or work with web forms. Decoding is useful when you receive a long encoded link and want to read what it says.</p>
+
+  <h2>Frequently Asked Questions</h2>
+  <details><summary>What is URL encoding?</summary><p>It replaces unsafe characters in a URL with a % sign and two hex digits so the link can be sent safely over the internet.</p></details>
+  <details><summary>Why does a space become %20?</summary><p>URLs cannot contain raw spaces. The space character has the code 20 in hexadecimal, so it is written as %20.</p></details>
+  <details><summary>Is my text saved or sent to a server?</summary><p>No. Everything happens inside your browser. Your text is never uploaded or stored.</p></details>
+  <details><summary>What is the difference between encode and decode?</summary><p>Encode converts normal text into a URL-safe format. Decode converts an encoded URL back into readable text.</p></details>
+
+  <h2>More free tools</h2>
+  <p><a href="../">Browse all FreeToolBox tools</a> &middot; <a href="../word-counter/">Word Counter</a> &middot; <a href="../case-converter/">Case Converter</a> &middot; <a href="../password-generator/">Password Generator</a></p>
+</main>
+
+<footer>
+  &copy; FreeToolBox &middot; <a href="../privacy-policy/">Privacy Policy</a> <a href="../terms/">Terms</a>
+</footer>
+
+<script>
+  var input = document.getElementById('input');
+  var result = document.getElementById('result');
+  document.getElementById('encodeBtn').onclick = function () {
+    result.textContent = input.value ? encodeURIComponent(input.value) : 'Please enter some text.';
+  };
+  document.getElementById('decodeBtn').onclick = function () {
+    if (!input.value) { result.textContent = 'Please enter some text.'; return; }
+    try { result.textContent = decodeURIComponent(input.value); }
+    catch (e) { result.textContent = 'Invalid encoded text. Please check your input.'; }
+  };
+  document.getElementById('copyBtn').onclick = function () {
+    var t = result.textContent;
+    if (navigator.clipboard) { navigator.clipboard.writeText(t); }
+    this.textContent = 'Copied!';
+    var b = this; setTimeout(function () { b.textContent = 'Copy Result'; }, 1500);
+  };
+</script>
+</body>
+</html>
